@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei",
+    "PingFang SC", "Hiragino Sans GB", Roboto, sans-serif;
+  background: #f5f8f8;
+  color: #203b45;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #cad8d7;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: #aabfbd; }
+
+/* 流式光标 */
+.caret::after {
+  content: "▍";
+  animation: blink 1s step-end infinite;
+  color: #0d9488;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* markdown 正文 */
+.md-body p { margin: 0.5em 0; line-height: 1.75; }
+.md-body h1, .md-body h2, .md-body h3 {
+  margin: 1em 0 0.5em;
+  font-weight: 600;
+  color: #0f172a;
+}
+.md-body h2 { font-size: 1.15rem; }
+.md-body h3 { font-size: 1.05rem; }
+.md-body ul, .md-body ol { margin: 0.5em 0; padding-left: 1.5em; }
+.md-body li { margin: 0.25em 0; line-height: 1.7; }
+.md-body code {
+  background: #eef2f6;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: #0f766e;
+}
+.md-body pre {
+  background: #f8fafc;
+  padding: 0.75em;
+  border-radius: 8px;
+  overflow-x: auto;
+  border: 1px solid #e2ebec;
+}
+.md-body table {
+  border-collapse: collapse;
+  margin: 0.75em 0;
+  font-size: 0.9em;
+  width: 100%;
+}
+.md-body th, .md-body td {
+  border: 1px solid #e2ebec;
+  padding: 0.35em 0.6em;
+  text-align: left;
+}
+.md-body th { background: #f1f5f9; }
+.md-body blockquote {
+  border-left: 3px solid #cbd5e1;
+  padding-left: 0.8em;
+  color: #64748b;
+  margin: 0.5em 0;
+}
+
+/* ===== 公式（KaTeX） ===== */
+.md-body .katex {
+  font-size: 1.02em;
+  color: #1e293b;
+}
+.md-body .katex-display {
+  margin: 0.85em 0;
+  padding: 0.6em 0.5em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #f8fafc;
+  border: 1px solid #e2ebec;
+  border-radius: 8px;
+  /* 长公式可横向滚动，不撑破布局 */
+  scrollbar-width: thin;
+}
+.md-body .katex-display::-webkit-scrollbar { height: 6px; }
+.md-body .katex-display > .katex {
+  white-space: nowrap;
+}
+/* 公式编号 \tag{} 靠右 */
+.md-body .katex-display .tag {
+  color: #64748b;
+  margin-left: 1em;
+}
+/* 渲染失败时不要让页面塌陷 */
+.md-body .katex-error {
+  color: #dc2626 !important;
+  background: rgba(220, 38, 38, 0.08);
+  padding: 0 4px;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85em;
+}
+
+/* ===== 片段内的公式（右侧面板 / 切分预览） ===== */
+.formula-block {
+  margin: 0.75em 0;
+  padding: 0.7em 0.6em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #f8fafc;
+  border: 1px solid #e2ebec;
+  border-radius: 8px;
+  text-align: center;
+  scrollbar-width: thin;
+}
+.formula-block::-webkit-scrollbar { height: 6px; }
+.formula-block::-webkit-scrollbar-thumb { background: #cad8d7; border-radius: 3px; }
+.formula-block .katex-display { margin: 0; }
+.formula-block .katex {
+  font-size: 1em;
+  color: #1e293b;
+  white-space: nowrap;
+}
+.formula-block .katex .tag { color: #64748b; }
+.formula-block .katex-html { white-space: nowrap; }
+
+.formula-inline {
+  display: inline;
+  padding: 0 1px;
+}
+.formula-inline .katex {
+  font-size: 1.02em;
+  color: #1e293b;
+  white-space: nowrap;
+}
+/* 超长行内公式允许在容器内换行显示，避免撑破面板 */
+.formula-inline .katex-html { white-space: nowrap; }
+
+
+/* ===== 表格 ===== */
+.md-body .table-wrap {
+  overflow-x: auto;
+  margin: 0.75em 0;
+  border: 1px solid #e2ebec;
+  border-radius: 8px;
+}
+.md-body table {
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.88em;
+  width: 100%;
+}
+.md-body th, .md-body td {
+  border: 1px solid #e2ebec;
+  padding: 0.4em 0.7em;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.md-body th {
+  background: #f1f5f9;
+  font-weight: 600;
+  color: #334155;
+  position: sticky;
+  top: 0;
+}
+.md-body tbody tr:nth-child(even) { background: rgba(241, 245, 249, 0.6); }
+.md-body tbody tr:hover { background: rgba(13, 148, 136, 0.06); }

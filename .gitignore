@@ -1,0 +1,24 @@
+# Secrets and local configuration
+backend/.env
+*.log
+
+# Local environment / build output
+.venv/
+__pycache__/
+node_modules/
+frontend/dist/
+.run/
+logs/
+
+# Local runtime state (records, user uploads, generated index)
+data/qa_records.db*
+data/runs/
+data/archive/
+data/uploads.json
+data/chroma/
+
+# Generated audit outputs (regenerate with audit/check_*.py)
+audit/*.json
+
+# Research materials are kept out of the public repository
+research/

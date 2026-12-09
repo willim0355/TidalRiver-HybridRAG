@@ -1,0 +1,27 @@
+# --- 核心 Web 层（对齐河网项目） ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.9.0
+python-dotenv>=1.0.0
+# 文件上传（/api/upload 的 multipart 表单必需）
+python-multipart>=0.0.9
+
+# --- 向量库 ---
+# 注意：单独装 chromadb 只会带 onnxruntime 的默认 MiniLM embedding，
+# 与本项目 bge-m3(1024维) 不兼容。本项目自己调 Ollama 生成向量后 upsert，
+# 不使用 Chroma 内置 embedding function。
+chromadb>=1.0.0
+
+# --- LLM（DeepSeek，OpenAI 兼容接口） ---
+openai>=1.60.0
+
+# --- 工具 ---
+httpx>=0.27.0
+pandas>=2.2.0
+rank-bm25>=0.2.2
+
+# --- 高级河网Agent（可选高级模式） ---
+deepagents>=0.7.32
+langchain>=1.4.0
+langchain-core>=1.7.0
+langchain-openai>=1.7.0
